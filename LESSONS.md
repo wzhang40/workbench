@@ -1,0 +1,42 @@
+# Lessons
+
+Lessons from my projects that apply beyond the project where they were learned. Each one links to where it came from. Newest projects first.
+
+## Standards and correctness
+
+- **Read the standard for its defaults. Common practice can quietly break them.** QR codes' byte mode means Latin-1 unless the code says otherwise, so UTF-8 text needs an "ECI 26" marker, which many encoders leave out. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **When a standard is ambiguous, implementations disagree.** Pick the most literal reading, match a respected reference, and record the choice. (QR mask rule 3: [qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **Verify against an independent reference, part by part.** Fix every choice the program would make (size, level, mask) and compare one part at a time, then compare whole outputs. Store the reference outputs so the tests need nothing to download. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/tests/vectors.json))
+- **Checkers have bugs too.** jsQR can't read one size of QR code, even when the reference library made it. Use at least two independent checkers, and when one fails, find out which side is wrong. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **Edge cases and random round trips find different bugs.** Use both, for example daylight-saving gaps plus 30,000 random conversions. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
+
+## Safety
+
+- **A byte is not a character.** The HTML `maxlength` limit counts UTF-16 units, not bytes, so a limit in bytes has to be enforced in code. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **The browser itself can leak text, and a security policy can't stop it.** Chrome's enhanced spell-check sends what you type to Google, so turn spell-check off on private text fields. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **Saved data is untrusted input.** Check it against the known-good list every time it is loaded, and reset it if it doesn't fit. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
+- **A fingerprint-based policy needs careful text extraction.** A comment that mentions `<script>` can fool a simple search and give the wrong fingerprint. Read the file in order and skip comments. ([tools/page-check](tools/page-check/README.md))
+- **Check downloaded files against fingerprints** before using them, even files from your own site. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Pin CI actions to commit SHAs**, give the workflow read-only permissions, and don't keep credentials in the checkout. A tag can be moved to different code. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+
+## Platforms
+
+- **iPhone Lockdown Mode** turns off JIT compilation, WebAssembly, WebGL, web fonts and the Web Audio API. Safari then plays only the sound formats on a list in WebKit's source (AAC and MP3, not WAV). When the documentation is silent, the engine's source code is the authority. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **iOS won't open a downloaded HTML file in Safari**, so "offline from a file" works on computers but not on iPhones. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+
+## Simplicity
+
+- **Measure what a constraint costs before dropping it.** Dropping Lockdown Mode support from the World Clock saved no code, while dropping offline support (service worker, manifest, icons) removed most of it. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
+- **Keep the fuller earlier version** in an archived folder when simplifying, so nothing learned is lost. ([world-clock](https://github.com/wzhang40/world-clock/tree/main/first-version))
+
+## Honesty and testing
+
+- **Don't claim what hasn't been tested.** A README once said "works in Lockdown Mode" before anyone had tried it on a device. State how each claim is known. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
+- **Simulate restrictive platforms in tests, then confirm on the real device**, and record the date of the device test. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+
+## Working with GitHub
+
+- **GitHub Pages:** a repository named `USERNAME.github.io` is published automatically. Any other repository needs Pages turned on under Settings > Pages.
+- **When a tool can't do one step** (such as creating a repository), prepare everything else first, then ask for that one step. ([wzhang40.github.io](https://github.com/wzhang40/wzhang40.github.io/blob/main/DECISIONS.md))
