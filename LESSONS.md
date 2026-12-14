@@ -39,4 +39,4 @@ Lessons from my projects that apply beyond the project where they were learned. 
 ## Working with GitHub
 
 - **GitHub Pages:** a repository named `USERNAME.github.io` is published automatically. Any other repository needs Pages turned on under Settings > Pages.
-- **When a tool can't do one step** (such as creating a repository), prepare everything else first, then ask for that one step. ([wzhang40.github.io](https://github.com/wzhang40/wzhang40.github.io/blob/main/DECISIONS.md))
+- **When a tool can't do one step** (such as creating a repository), prepare everything else first, then ask for that one step. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
