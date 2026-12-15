@@ -28,6 +28,7 @@ The same rules are packaged as a Claude skill, `safe-dev-principles`, so they ca
 - Written so that someone with high-school knowledge and no background in the field can use it, and at least in principle understand, verify, reproduce, debug and modify it.
 - Documentation: a README (what it is, how to use it, its limits), a tutorial (how it works step by step, how to check it, how to change it), SECURITY.md and comments in the code.
 - Tests anyone can run with one command. Where possible, tests also tie the documentation to the code, so neither can drift.
+- Tests run where others can repeat them: on Claude's own working computer and in continuous integration (GitHub Actions), including the check of the live page. The owner's personal computers and browsers are not used for testing, unless the project lives on that computer.
 - Be honest about what the tool can and can't do, and about how each claim is known: tested automatically, tested by hand (with the date and device), or only expected.
 
 ## 4. Portable

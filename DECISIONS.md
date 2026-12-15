@@ -38,3 +38,10 @@ Major decisions about how all projects are made. Each project keeps its own DECI
 - **Options:** account-wide instructions (apply everywhere); a Claude Project (applies inside it); a skill (applied when named); a CLAUDE.md file in each repository (read when that repository is opened).
 - **Decision:** the general rules live in the `safe-dev-principles` skill and in PRINCIPLES.md. Each repository's CLAUDE.md holds only what is specific to that project.
 - **Trade-offs:** There are two copies of the rules, the skill and this file, which must be kept in step. This file is the reference.
+
+## W6. Test where others can repeat it (14 December 2026)
+
+- **Context:** In fullscreen-text, some checks used the browser built into the Claude app on wzhang40's own computer. Nobody else can repeat those, and they reach into a personal device. wzhang40 asked for tests to run on Claude's own working computer and in CI by default, and on a personal computer only when the project lives there.
+- **Options:** test wherever a browser is handy, including personal devices; or only on Claude's working computer and in CI, whose logs anyone can read (GitHub's REST API serves them).
+- **Decision:** the second, added to PRINCIPLES.md section 3 and to the `safe-dev-principles` skill. It covers checking the live page too: a CI step can download it and compare it with the commit.
+- **Trade-offs:** no real phones, Windows or Mac in routine testing; what only real devices show stays "not tried" in each README until someone tests by hand and records the date and device. Browsers the working computer can't download run only in CI, so fixing them takes a push per attempt.
