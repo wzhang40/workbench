@@ -4,6 +4,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Standards and correctness
 
+- **Cross-check reference data against a second, independent source.** The Bright Star Catalogue lists a recurrent nova at its outburst brightness and variable stars at their maximum; comparing with Hipparcos found all ten cases at once. ([celestial-globe](https://github.com/wzhang40/celestial-globe/blob/main/LESSONS.md))
 - **A published rule of thumb is a cheap independent check.** FEMA's "10 square feet per person for 5 hours" gave 5.1 hours from the sealed-room formula, with nothing to download. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **Check a physical model with a plain simulation.** A second-by-second count of moles, with no algebra, catches dropped terms and wrong constants in the closed-form formula. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **Read the standard for its defaults. Common practice can quietly break them.** QR codes' byte mode means Latin-1 unless the code says otherwise, so UTF-8 text needs an "ECI 26" marker, which many encoders leave out. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
@@ -47,6 +48,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Honesty and testing
 
+- **Check orientation and sign conventions with a screenshot, not by reasoning.** A tilt went the wrong way and showed the wrong pole; one screenshot caught it. ([celestial-globe](https://github.com/wzhang40/celestial-globe/blob/main/LESSONS.md))
 - **Don't claim what hasn't been tested.** A README once said "works in Lockdown Mode" before anyone had tried it on a device. State how each claim is known. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
 - **Simulate restrictive platforms in tests, then confirm on the real device**, and record the date of the device test. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **Break the code on purpose to test the tests.** Of five deliberate faults, one passed: a check for vertical centring excused text with no gap above it, so a page with no centring at all passed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
