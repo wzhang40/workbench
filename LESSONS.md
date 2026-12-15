@@ -27,6 +27,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **A fixed line height can be smaller than the font's own.** With `line-height: 1.2`, Inter's letters (1.21 tall) reached past their lines and a text box grew by 0.5% of the font size; `line-height: normal` avoids it. Fonts differ: Segoe UI needs about 1.33. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **One change can bring several `input` events.** Chrome sends one `beforeinput` and an `input` per line for multi-line text inserted by automation, so input handlers must cope with events where nothing changed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Once text is over its `maxlength`, Chrome turns a same-length replacement into a deletion,** and blocks typing more. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Count both kinds of pixel for a smallest text size.** About 12 screen pixels draw any character (Chinese; Latin needs about 5), but on a phone with 3 screen pixels per CSS pixel that is under a millimetre, so keep a floor in CSS pixels too, and use `devicePixelRatio` for zoomed-out pages. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Safari on iPhone zooms in on text boxes whose text is under 16 CSS pixels.** ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 
 ## Simplicity
@@ -39,6 +41,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Don't claim what hasn't been tested.** A README once said "works in Lockdown Mode" before anyone had tried it on a device. State how each claim is known. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
 - **Simulate restrictive platforms in tests, then confirm on the real device**, and record the date of the device test. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **Break the code on purpose to test the tests.** Of five deliberate faults, one passed: a check for vertical centring excused text with no gap above it, so a page with no centring at all passed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Whole-pixel sizes hide small changes.** A rule "a change may not make the text smaller" let new lines through, because one more line among forty shrank the text by less than a pixel. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **When a limit grows, re-measure the speed.** Allowing 44,000 characters made each measurement slow; starting the search from the current answer cut a key press from twelve measurements to three. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 
 ## Working with GitHub
