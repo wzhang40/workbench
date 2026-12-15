@@ -9,6 +9,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Verify against an independent reference, part by part.** Fix every choice the program would make (size, level, mask) and compare one part at a time, then compare whole outputs. Store the reference outputs so the tests need nothing to download. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/tests/vectors.json))
 - **Checkers have bugs too.** jsQR can't read one size of QR code, even when the reference library made it. Use at least two independent checkers, and when one fails, find out which side is wrong. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **Edge cases and random round trips find different bugs.** Use both, for example daylight-saving gaps plus 30,000 random conversions. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
+- **A published package can be wrong about the standard.** The `morse-talk` Python package gives `(` the code for `)`; check any reference against the standard itself. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
+- **Decode the output instead of re-running the encoder.** Turning generated sound samples and recorded flash times back into dots and dashes checks what a person actually gets. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
 
 ## Safety
 
@@ -18,6 +20,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **A fingerprint-based policy needs careful text extraction.** A comment that mentions `<script>` can fool a simple search and give the wrong fingerprint. Read the file in order and skip comments. ([tools/page-check](tools/page-check/README.md))
 - **Check downloaded files against fingerprints** before using them, even files from your own site. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **Pin CI actions to commit SHAs**, give the workflow read-only permissions, and don't keep credentials in the checkout. A tag can be moved to different code. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Seizure safety sets a hard limit for flashing.** WCAG 2.3.1 allows no more than 3 flashes in any one second, so a page that flashes the screen in a pattern must cap its speed (for Morse, 2 units of at least 333 ms: 7 words per minute). ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
 
 ## Platforms
 
@@ -32,6 +35,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **A browser's minimum font size breaks measuring text.** If a person sets one, smaller text is drawn at that size anyway; find it by measuring a sample at 100 pixels and at 1 pixel. Chromium driven by Playwright ignores the setting in its profile; Firefox takes it as a start-up preference. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **WebKit reports an unknown viewport setting as a console error,** such as Android's `interactive-widget`. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
+- **iPhones type curly quotes by default,** so a page that looks characters up in a table should treat `’` and `“ ”` as `'` and `"`. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
 
 ## Simplicity
 
@@ -51,6 +55,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Check the live page from CI, byte for byte.** A web fetch tool returned the page without its head or script; a workflow step that downloads the live page and compares it with the commit can confirm what was deployed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Firefox asks for `/favicon.ico` by itself**, and logs an error when the page's policy blocks it; tests can ignore exactly that message rather than loosen the policy. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Playwright's fake clock drives `requestAnimationFrame` and `performance.now()` too,** so a `MutationObserver` can record every screen change with its time while `page.clock.runFor` runs a minute in moments. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
+- **Don't copy a large file out of a page through `page.evaluate`, or spread a large array into `Math.max(...)`:** a 17 MB sound file crashed the page, and 1.3 million samples overflowed the call stack. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
 
 ## Working with GitHub
 
