@@ -4,6 +4,9 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Standards and correctness
 
+- **Check a hand-written optimizer three ways:** exact brute force on small random problems, a textbook trap (Beale's cycling example for the simplex method), and a certificate checked on every real answer (LP duality). ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
+- **Verify a data mirror against the publisher's own counts.** With USDA's servers unreachable, a GitHub copy of its nutrient database matched USDA's documented counts exactly (8,789 foods, 679,045 rows), which made it usable. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
+- **A summarizing web reader can misreport a number.** One fetch said a BLS price was missing; fetching the row again showed it, consistent with the table's own percent changes. Check fetched numbers against something else on the same page. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **Cross-check reference data against a second, independent source.** The Bright Star Catalogue lists a recurrent nova at its outburst brightness and variable stars at their maximum; comparing with Hipparcos found all ten cases at once. ([celestial-globe](https://github.com/wzhang40/celestial-globe/blob/main/LESSONS.md))
 - **A published rule of thumb is a cheap independent check.** FEMA's "10 square feet per person for 5 hours" gave 5.1 hours from the sealed-room formula, with nothing to download. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **Check a physical model with a plain simulation.** A second-by-second count of moles, with no algebra, catches dropped terms and wrong constants in the closed-form formula. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
@@ -27,6 +30,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Platforms
 
+- **Python 3.12 changed how `sum()` adds floats,** so rounding noise in printed results differed between versions and committed outputs stopped matching. `math.fsum` is exactly rounded on every version. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
+- **Test on the oldest version you claim.** Formatting a `Fraction` with `,` works only from Python 3.13; only the Windows runner, which had 3.12, caught it. Pin the versions in CI with a matrix. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **An MP3 can be built by copying frames, without an encoder.** With LAME's bit reservoir off, a silent frame is always the same bytes and a sound after silence is a fixed run of frames, so a page can stitch exactly timed clicks into a file that Lockdown Mode will play. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Firefox sends no Playwright `request` event for a `file://` page,** while Chromium and WebKit do. Check that nothing else was requested, and count requests on a local http server. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **iPhone Lockdown Mode** turns off JIT compilation, WebAssembly, WebGL, web fonts and the Web Audio API. Safari then plays only the sound formats on a list in WebKit's source (AAC and MP3, not WAV). When the documentation is silent, the engine's source code is the authority. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
@@ -49,6 +54,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Honesty and testing
 
+- **Headless Chrome contacts Google's component updater at start-up,** which looks like a request from the page under test. Start it with `--disable-component-update` when counting a page's requests. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **On CI machines, sound can play slower than the wall clock.** Compare what the page shows with how far the sound actually played (`currentTime`), not with wall time. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Encoder output depends on the encoder's version.** Pin the CI image when tests remake encoded data byte for byte, and skip with a reason on other versions. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Check orientation and sign conventions with a screenshot, not by reasoning.** A tilt went the wrong way and showed the wrong pole; one screenshot caught it. ([celestial-globe](https://github.com/wzhang40/celestial-globe/blob/main/LESSONS.md))
