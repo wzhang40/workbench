@@ -29,6 +29,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Once text is over its `maxlength`, Chrome turns a same-length replacement into a deletion,** and blocks typing more. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Count both kinds of pixel for a smallest text size.** About 12 screen pixels draw any character (Chinese; Latin needs about 5), but on a phone with 3 screen pixels per CSS pixel that is under a millimetre, so keep a floor in CSS pixels too, and use `devicePixelRatio` for zoomed-out pages. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Safari on iPhone zooms in on text boxes whose text is under 16 CSS pixels.** ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **A browser's minimum font size breaks measuring text.** If a person sets one, smaller text is drawn at that size anyway; find it by measuring a sample at 100 pixels and at 1 pixel. Chromium driven by Playwright ignores the setting in its profile; Firefox takes it as a start-up preference. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **WebKit reports an unknown viewport setting as a console error,** such as Android's `interactive-widget`. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 
 ## Simplicity
@@ -43,6 +45,9 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Break the code on purpose to test the tests.** Of five deliberate faults, one passed: a check for vertical centring excused text with no gap above it, so a page with no centring at all passed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Whole-pixel sizes hide small changes.** A rule "a change may not make the text smaller" let new lines through, because one more line among forty shrank the text by less than a pixel. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **When a limit grows, re-measure the speed.** Allowing 44,000 characters made each measurement slow; starting the search from the current answer cut a key press from twelve measurements to three. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Test where anyone can repeat it.** Run checks on the project's own test computer and on GitHub, not on the owner's personal devices, unless the project lives there. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Read GitHub Actions results through the REST API** (`/actions/runs/ID/logs`, `/jobs`, `/check-runs/ID/annotations`) when the web page asks for a sign-in. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Make test loops fail fast.** A loop that waited for the page to say "Full" ran for ten minutes when that check was broken; cap every loop well above what a working page needs. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 
 ## Working with GitHub
