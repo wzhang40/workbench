@@ -23,6 +23,10 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 - **iPhone Lockdown Mode** turns off JIT compilation, WebAssembly, WebGL, web fonts and the Web Audio API. Safari then plays only the sound formats on a list in WebKit's source (AAC and MP3, not WAV). When the documentation is silent, the engine's source code is the authority. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **iOS won't open a downloaded HTML file in Safari**, so "offline from a file" works on computers but not on iPhones. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Measure text with the same kind of element that shows it.** A hidden `<div>` said a line fitted while the `<textarea>` showing it overflowed by 2 pixels, because a `<div>` lets a space at the end of a line hang past the edge and a text box counts it. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **A fixed line height can be smaller than the font's own.** With `line-height: 1.2`, Inter's letters (1.21 tall) reached past their lines and a text box grew by 0.5% of the font size; `line-height: normal` avoids it. Fonts differ: Segoe UI needs about 1.33. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **One change can bring several `input` events.** Chrome sends one `beforeinput` and an `input` per line for multi-line text inserted by automation, so input handlers must cope with events where nothing changed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Once text is over its `maxlength`, Chrome turns a same-length replacement into a deletion,** and blocks typing more. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 
 ## Simplicity
@@ -34,6 +38,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 - **Don't claim what hasn't been tested.** A README once said "works in Lockdown Mode" before anyone had tried it on a device. State how each claim is known. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
 - **Simulate restrictive platforms in tests, then confirm on the real device**, and record the date of the device test. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
+- **Break the code on purpose to test the tests.** Of five deliberate faults, one passed: a check for vertical centring excused text with no gap above it, so a page with no centring at all passed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 
 ## Working with GitHub
