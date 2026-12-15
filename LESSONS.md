@@ -27,6 +27,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Platforms
 
+- **An MP3 can be built by copying frames, without an encoder.** With LAME's bit reservoir off, a silent frame is always the same bytes and a sound after silence is a fixed run of frames, so a page can stitch exactly timed clicks into a file that Lockdown Mode will play. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Firefox sends no Playwright `request` event for a `file://` page,** while Chromium and WebKit do. Check that nothing else was requested, and count requests on a local http server. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **iPhone Lockdown Mode** turns off JIT compilation, WebAssembly, WebGL, web fonts and the Web Audio API. Safari then plays only the sound formats on a list in WebKit's source (AAC and MP3, not WAV). When the documentation is silent, the engine's source code is the authority. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **iOS won't open a downloaded HTML file in Safari**, so "offline from a file" works on computers but not on iPhones. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
@@ -48,6 +49,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Honesty and testing
 
+- **On CI machines, sound can play slower than the wall clock.** Compare what the page shows with how far the sound actually played (`currentTime`), not with wall time. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
+- **Encoder output depends on the encoder's version.** Pin the CI image when tests remake encoded data byte for byte, and skip with a reason on other versions. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Check orientation and sign conventions with a screenshot, not by reasoning.** A tilt went the wrong way and showed the wrong pole; one screenshot caught it. ([celestial-globe](https://github.com/wzhang40/celestial-globe/blob/main/LESSONS.md))
 - **Don't claim what hasn't been tested.** A README once said "works in Lockdown Mode" before anyone had tried it on a device. State how each claim is known. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))
 - **Simulate restrictive platforms in tests, then confirm on the real device**, and record the date of the device test. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
