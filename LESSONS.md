@@ -48,6 +48,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **Test where anyone can repeat it.** Run checks on the project's own test computer and on GitHub, not on the owner's personal devices, unless the project lives there. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Read GitHub Actions results through the REST API** (`/actions/runs/ID/logs`, `/jobs`, `/check-runs/ID/annotations`) when the web page asks for a sign-in. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Make test loops fail fast.** A loop that waited for the page to say "Full" ran for ten minutes when that check was broken; cap every loop well above what a working page needs. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Check the live page from CI, byte for byte.** A web fetch tool returned the page without its head or script; a workflow step that downloads the live page and compares it with the commit can confirm what was deployed. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
+- **Firefox asks for `/favicon.ico` by itself**, and logs an error when the page's policy blocks it; tests can ignore exactly that message rather than loosen the policy. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Put time limits on every test and CI job.** A browser test once froze and would otherwise have run for hours. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 
 ## Working with GitHub
