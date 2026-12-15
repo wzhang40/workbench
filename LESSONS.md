@@ -4,6 +4,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Standards and correctness
 
+- **A published rule of thumb is a cheap independent check.** FEMA's "10 square feet per person for 5 hours" gave 5.1 hours from the sealed-room formula, with nothing to download. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
+- **Check a physical model with a plain simulation.** A second-by-second count of moles, with no algebra, catches dropped terms and wrong constants in the closed-form formula. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **Read the standard for its defaults. Common practice can quietly break them.** QR codes' byte mode means Latin-1 unless the code says otherwise, so UTF-8 text needs an "ECI 26" marker, which many encoders leave out. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **When a standard is ambiguous, implementations disagree.** Pick the most literal reading, match a respected reference, and record the choice. (QR mask rule 3: [qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **Verify against an independent reference, part by part.** Fix every choice the program would make (size, level, mask) and compare one part at a time, then compare whole outputs. Store the reference outputs so the tests need nothing to download. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/tests/vectors.json))
@@ -24,6 +26,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Platforms
 
+- **Firefox sends no Playwright `request` event for a `file://` page,** while Chromium and WebKit do. Check that nothing else was requested, and count requests on a local http server. ([sealed-room-air](https://github.com/wzhang40/sealed-room-air/blob/main/LESSONS.md))
 - **iPhone Lockdown Mode** turns off JIT compilation, WebAssembly, WebGL, web fonts and the Web Audio API. Safari then plays only the sound formats on a list in WebKit's source (AAC and MP3, not WAV). When the documentation is silent, the engine's source code is the authority. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **iOS won't open a downloaded HTML file in Safari**, so "offline from a file" works on computers but not on iPhones. ([grid-piano](https://github.com/wzhang40/grid-piano/blob/main/LESSONS.md))
 - **Measure text with the same kind of element that shows it.** A hidden `<div>` said a line fitted while the `<textarea>` showing it overflowed by 2 pixels, because a `<div>` lets a space at the end of a line hang past the edge and a text box counts it. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
