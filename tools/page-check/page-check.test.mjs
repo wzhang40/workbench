@@ -25,6 +25,14 @@ test('a correct page passes every check', () => {
   assert.deepEqual(failures(page()), []);
 });
 
+test('text that changes length when lowercased (Turkish İ) does not hide the next block', () => {
+  const html = page({ body: '<script type="application/json" id="d">{"name": "TÜRKİYE İİİİ"}</script>' });
+  const blocks = findBlocks(html);
+  assert.deepEqual(blocks.map(b => b.tag), ['style', 'script', 'script']);
+  assert.equal(blocks[2].text, SCRIPT);
+  assert.deepEqual(failures(html).filter(r => r !== 'ascii'), []);
+});
+
 test('comments that mention tags are not mistaken for blocks', () => {
   const blocks = findBlocks(page());
   assert.equal(blocks.length, 2);

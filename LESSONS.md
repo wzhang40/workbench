@@ -4,6 +4,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Standards and correctness
 
+- **Look for a government's open data before scraping its website.** travel.state.gov refused automated downloads, but the State Department serves the same country information as JSON (cadataapi.state.gov), and GOV.UK returns any page as JSON through its Content API. ([help-abroad](https://github.com/wzhang40/help-abroad/blob/main/LESSONS.md))
+- **Two official sources disagree more than you'd expect.** GOV.UK and the State Department named different emergency numbers for 66 of 167 places, mostly through omissions; for safety information, show both rather than choose. ([help-abroad](https://github.com/wzhang40/help-abroad/blob/main/LESSONS.md))
 - **Check a hand-written optimizer three ways:** exact brute force on small random problems, a textbook trap (Beale's cycling example for the simplex method), and a certificate checked on every real answer (LP duality). ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **Verify a data mirror against the publisher's own counts.** With USDA's servers unreachable, a GitHub copy of its nutrient database matched USDA's documented counts exactly (8,789 foods, 679,045 rows), which made it usable. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **A summarizing web reader can misreport a number.** One fetch said a BLS price was missing; fetching the row again showed it, consistent with the table's own percent changes. Check fetched numbers against something else on the same page. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
@@ -20,6 +22,7 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Safety
 
+- **`toLowerCase()` can change a string's length.** The Turkish capital dotted I (İ) becomes two characters, so an index found in lowercased text points to the wrong place; page-check missed a page's script this way until it searched with a case-insensitive pattern instead. ([help-abroad](https://github.com/wzhang40/help-abroad/blob/main/LESSONS.md), [tools/page-check](tools/page-check/README.md))
 - **A byte is not a character.** The HTML `maxlength` limit counts UTF-16 units, not bytes, so a limit in bytes has to be enforced in code. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **The browser itself can leak text, and a security policy can't stop it.** Chrome's enhanced spell-check sends what you type to Google, so turn spell-check off on private text fields. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **Saved data is untrusted input.** Check it against the known-good list every time it is loaded, and reset it if it doesn't fit. ([world-clock](https://github.com/wzhang40/world-clock/blob/main/LESSONS.md))

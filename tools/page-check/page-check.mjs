@@ -35,7 +35,10 @@ export function findBlocks(html) {
     }
     const tag = /^<style/i.test(html.slice(start, start + 6)) ? 'style' : 'script';
     const open = html.indexOf('>', start);
-    const close = html.toLowerCase().indexOf(`</${tag}>`, open);
+    // Search case-insensitively without toLowerCase(): lowercasing can change the length of
+    // the text (the Turkish capital dotted I becomes two characters), which shifts every index.
+    const rest = open === -1 ? -1 : html.slice(open).search(new RegExp(`</${tag}>`, 'i'));
+    const close = rest === -1 ? -1 : open + rest;
     if (open === -1 || close === -1) throw new Error(`a <${tag}> tag is never closed`);
     const attributes = html.slice(start + 1 + tag.length, open).trim();
     blocks.push({ tag, attributes, text: html.slice(open + 1, close) });
