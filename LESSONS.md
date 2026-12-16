@@ -49,6 +49,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 - **WebKit reports an unknown viewport setting as a console error,** such as Android's `interactive-widget`. ([fullscreen-text](https://github.com/wzhang40/fullscreen-text/blob/main/LESSONS.md))
 - **Squares on screen must be whole device pixels** to stay equal in size. Draw at the screen's real pixel size and show the canvas 1:1. ([qr-generator](https://github.com/wzhang40/qr-generator/blob/main/LESSONS.md))
 - **iPhones type curly quotes by default,** so a page that looks characters up in a table should treat `’` and `“ ”` as `'` and `"`. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
+- **iPhones change punctuation as you type:** `...` becomes one ellipsis character and `--` a long dash. Anything that reads typed dots and dashes must turn them back. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
+- **Invisible characters need a visible name.** A zero-width space shows as a blank in an error message; name characters in Unicode's control, format, mark and separator categories (`/[\p{C}\p{M}\p{Z}]/u`) by their number, such as U+200B. ([morse-code](https://github.com/wzhang40/morse-code/blob/main/LESSONS.md))
 
 ## Simplicity
 
