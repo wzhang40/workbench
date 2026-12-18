@@ -4,6 +4,9 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Standards and correctness
 
+- **A field separator must not also be an operator.** Splitting rule lines at `|` before parsing silently cut `A || B` into two fields; use a separator the expressions never use, such as `;`. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
+- **Typed arrays wrap without warning.** A threshold of 4294967296 stored in an `Int32Array` became 0, turning `ATMOST(4294967296, A)` into `NOT A`; check the range before storing. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
+- **Keep inputs far from any "infinity" stand-in.** With `INF = 1e300`, costs near 1e300 made solvable puzzles look impossible; cap inputs well below it. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
 - **Look for a government's open data before scraping its website.** travel.state.gov refused automated downloads, but the State Department serves the same country information as JSON (cadataapi.state.gov), and GOV.UK returns any page as JSON through its Content API. ([help-abroad](https://github.com/wzhang40/help-abroad/blob/main/LESSONS.md))
 - **Two official sources disagree more than you'd expect.** GOV.UK and the State Department named different emergency numbers for 66 of 167 places, mostly through omissions; for safety information, show both rather than choose. ([help-abroad](https://github.com/wzhang40/help-abroad/blob/main/LESSONS.md))
 - **Check a hand-written optimizer three ways:** exact brute force on small random problems, a textbook trap (Beale's cycling example for the simplex method), and a certificate checked on every real answer (LP duality). ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
@@ -33,6 +36,8 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Platforms
 
+- **Reading the clock every N steps only works if every step is quick.** A timeout checked every 64 expansions froze a page for 200 seconds when one expansion took 3; make long work resumable at its smallest unit and read the clock before each one. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
+- **A Stop button that cancels the next scheduled step also cancels that step's report.** The page then stays busy forever; report from the Stop handler itself. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
 - **Python 3.12 changed how `sum()` adds floats,** so rounding noise in printed results differed between versions and committed outputs stopped matching. `math.fsum` is exactly rounded on every version. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **Test on the oldest version you claim.** Formatting a `Fraction` with `,` works only from Python 3.13; only the Windows runner, which had 3.12, caught it. A backslash inside an f-string's `{...}` is the same trap. Pin the versions in CI with a matrix, and compile with the oldest one before pushing. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **An MP3 can be built by copying frames, without an encoder.** With LAME's bit reservoir off, a silent frame is always the same bytes and a sound after silence is a fixed run of frames, so a page can stitch exactly timed clicks into a file that Lockdown Mode will play. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
@@ -59,6 +64,9 @@ Lessons from my projects that apply beyond the project where they were learned. 
 
 ## Honesty and testing
 
+- **A clock that advances on every read makes timeouts land everywhere.** A `performance.now()` that adds 1 ms per call stopped a search at hundreds of different points, with no flaky timing. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
+- **Test the tests with the bugs already fixed.** Put each old bug back into a copy of the page, fix the copy's fingerprints so only the bug differs, and check the tests fail. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
+- **Random tests can miss a rule that only matters in a rare shape.** 3,000 random puzzles never exercised one pruning rule; a planted fault showed it, and a hand-built case now covers it. ([boolean-cost-solver](https://github.com/wzhang40/boolean-cost-solver/blob/main/LESSONS.md))
 - **Headless Chrome contacts Google's component updater at start-up,** which looks like a request from the page under test. Start it with `--disable-component-update` when counting a page's requests. ([cheapest-diet](https://github.com/wzhang40/cheapest-diet/blob/main/LESSONS.md))
 - **On CI machines, sound can play slower than the wall clock.** Compare what the page shows with how far the sound actually played (`currentTime`), not with wall time. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
 - **Encoder output depends on the encoder's version.** Pin the CI image when tests remake encoded data byte for byte, and skip with a reason on other versions. ([metronome](https://github.com/wzhang40/metronome/blob/main/LESSONS.md))
